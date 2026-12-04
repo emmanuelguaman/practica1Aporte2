@@ -1,16 +1,49 @@
-import { View, Text, Button, Alert } from 'react-native';
+import React from 'react';
+import { View, Text, Button, Alert, StyleSheet } from 'react-native';
 
 export default function App() {
   return (
-    <View>
-      <Text>EDUAPP</Text>
-      <Text>Menú principal</Text>
-      <Button title="Mis cursos"
-        onPress={() => Alert.alert('Cursos', 'Aquí estarán tus cursos')} />
-      <Button title="Tareas"
-        onPress={() => Alert.alert('Tareas', 'Aquí estarán tus tareas')} />
-      <Button title="Perfil"
-        onPress={() => Alert.alert('Perfil', 'Aquí estará tu perfil')} />
+    <View style={styles.container}>
+      <Text style={styles.title}>Mi agenda</Text>
+
+      <Text style={styles.name}>
+        Nombre: Juan Pérez
+      </Text>
+
+      <Button
+        title="Clases"
+        onPress={() => Alert.alert('Clases', 'Hoy tienes Matemáticas y Ciencias.')}
+      />
+
+      <Button
+        title="Actividades"
+        onPress={() => Alert.alert('Actividades', 'Recuerda realizar tus tareas escolares.')}
+      />
+
+      <Button
+        title="Recordatorios"
+        onPress={() => Alert.alert('Recordatorios', 'No olvides estudiar para tu evaluación.')}
+      />
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: 20,
+    gap: 20,
+    backgroundColor: '#E8F8F5',
+  },
+  title: {
+    fontSize: 30,
+    fontWeight: 'bold',
+    color: '#117864',
+  },
+  name: {
+    fontSize: 20,
+    marginBottom: 10,
+  },
+});
